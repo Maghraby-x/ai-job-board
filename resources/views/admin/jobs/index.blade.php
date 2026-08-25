@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','Manage Jobs | JobMate AI')
+@section('content')
+<div class="page-heading" style="display:flex;justify-content:space-between;align-items:end;gap:16px"><div><h1>Manage Jobs</h1><p>Create and maintain all job listings.</p></div><a href="{{ route('admin.jobs.create') }}" class="btn">+ Create Job</a></div>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>Job Title</th><th>Category</th><th>Applications</th><th>Deadline</th><th>Actions</th></tr></thead><tbody>@forelse($jobs as $job)<tr><td><strong>{{ $job->title }}</strong><br><span class="muted">{{ $job->location }} · {{ $job->work_type }}</span></td><td>{{ $job->category->name ?? '—' }}</td><td>{{ $job->applications_count }}</td><td>{{ $job->application_deadline->format('M d, Y') }}</td><td style="white-space:nowrap"><a href="{{ route('admin.jobs.edit',$job) }}" class="btn secondary">Edit</a><form action="{{ route('admin.jobs.destroy',$job) }}" method="POST" style="display:inline">@csrf @method('DELETE')<button class="btn danger" type="submit" onclick="return confirm('Delete this job?')">Delete</button></form></td></tr>@empty<tr><td colspan="5" style="text-align:center;color:#667085">No jobs found.</td></tr>@endforelse</tbody></table><div style="margin-top:20px">{{ $jobs->links() }}</div></div>
+@endsection
